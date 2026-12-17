@@ -232,6 +232,15 @@ function normaliserReponse(texte) {
     .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 
+function normaliserSql(texte) {
+  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/['"`;(),]/g, " ")
+    .replace(/\basc\b/g, " asc ")
+    .replace(/\bdesc\b/g, " desc ")
+    .replace(/[^a-z0-9_%=<>]+/g, " ")
+    .trim().replace(/\s+/g, " ");
+}
+
 function afficherQuiz(donnees, idChapitre, cible) {
   const questions = donnees[idChapitre];
   if (!Array.isArray(questions)) throw new Error("Quiz absent");
@@ -271,7 +280,15 @@ function afficherQuiz(donnees, idChapitre, cible) {
       champ.setAttribute("aria-label", `Réponse à la question ${index + 1}`);
       champ.placeholder = "Ta réponse…";
       bloc.appendChild(champ);
-      verifier = () => (question.reponses || []).some((reponse) => normaliserReponse(champ.value) === normaliserReponse(reponse));
+      verifier = () => (question.reponses || []).some((reponse) => {
+        const saisieNormalisee = normaliserReponse(champ.value);
+        const reponseNormalisee = normaliserReponse(reponse);
+        if (saisieNormalisee === reponseNormalisee) return true;
+        if (/^(select|insert|update|delete|join|where|having|on|order|asc|desc|in)\b/i.test(champ.value.trim())) {
+          return normaliserSql(champ.value) === normaliserSql(reponse);
+        }
+        return false;
+      });
       champ.addEventListener("keydown", (evenement) => {
         if (evenement.key === "Enter") bloc.querySelector("button").click();
       });
