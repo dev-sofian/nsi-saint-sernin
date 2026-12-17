@@ -1,5 +1,5 @@
 // Page Cours : cours/index.json décrit niveaux → chapitres → parties (sous-catégories) → documents.
-// Types de documents : notebook (.ipynb), markdown (.md), pdf, fichier (à télécharger), lien (site externe).
+// Types de documents : notebook, markdown, quiz, pdf, fichier ou lien externe.
 // Adresses : cours.html#poo (chapitre) et cours.html#poo/principes (document).
 
 import { afficherNotebook, afficherMarkdown } from "./notebook.js";
@@ -26,6 +26,7 @@ function typeDe(doc) {
 function etiquette(doc) {
   const type = typeDe(doc);
   if (type === "lien") return "web ↗";
+  if (type === "quiz") return "quiz";
   return (doc.fichier || "").split(".").pop();
 }
 
@@ -226,6 +227,72 @@ function lienAction(texte, href, options = {}) {
   return a;
 }
 
+function normaliserReponse(texte) {
+  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+
+function afficherQuiz(donnees, idChapitre, cible) {
+  const questions = donnees[idChapitre];
+  if (!Array.isArray(questions)) throw new Error("Quiz absent");
+  const titre = document.createElement("h2");
+  titre.textContent = "Entraînement — vérifie tes réponses";
+  const aide = document.createElement("p");
+  aide.className = "muted";
+  aide.textContent = "Les réponses sont vérifiées dans ton navigateur. Pour les questions ouvertes, plusieurs formulations attendues sont acceptées.";
+  cible.append(titre, aide);
+
+  questions.forEach((question, index) => {
+    const bloc = document.createElement("fieldset");
+    bloc.className = "question-quiz";
+    const legende = document.createElement("legend");
+    legende.textContent = `${index + 1}. ${question.question}`;
+    bloc.appendChild(legende);
+    let verifier;
+    if (question.type === "qcm" || question.type === "vf") {
+      const choix = document.createElement("div");
+      choix.className = "choix-quiz";
+      const options = question.choix || ["Vrai", "Faux"];
+      options.forEach((texte, numero) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question-${idChapitre}-${index}`;
+        radio.value = String(numero);
+        label.append(radio, document.createTextNode(texte));
+        choix.appendChild(label);
+      });
+      bloc.appendChild(choix);
+      verifier = () => bloc.querySelector(`input[name="question-${idChapitre}-${index}"]:checked`)?.value === String(question.reponse);
+    } else {
+      const champ = document.createElement("input");
+      champ.type = "text";
+      champ.autocomplete = "off";
+      champ.setAttribute("aria-label", `Réponse à la question ${index + 1}`);
+      champ.placeholder = "Ta réponse…";
+      bloc.appendChild(champ);
+      verifier = () => (question.reponses || []).some((reponse) => normaliserReponse(champ.value) === normaliserReponse(reponse));
+      champ.addEventListener("keydown", (evenement) => {
+        if (evenement.key === "Enter") bloc.querySelector("button").click();
+      });
+    }
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "btn btn-petit";
+    bouton.textContent = "Vérifier";
+    const retour = document.createElement("p");
+    retour.className = "retour-quiz";
+    retour.setAttribute("aria-live", "polite");
+    bouton.addEventListener("click", () => {
+      const juste = verifier();
+      retour.className = `retour-quiz ${juste ? "juste" : "faux"}`;
+      retour.textContent = juste ? `Juste ! ${question.explication}` : `Pas encore. ${question.explication}`;
+    });
+    bloc.append(bouton, retour);
+    cible.appendChild(bloc);
+  });
+}
+
 function urlAbsolue(chemin) {
   return new URL("cours/" + chemin, location.href).href;
 }
@@ -243,7 +310,7 @@ function barreActions(doc) {
       titre: "Exécuter et compléter le notebook dans le navigateur (rien à installer)",
     }));
   }
-  if (type !== "markdown") {
+  if (type !== "markdown" && type !== "quiz") {
     barre.appendChild(lienAction(`Télécharger ${nomDeFichier(doc.fichier)}`, "cours/" + doc.fichier, { telecharger: nomDeFichier(doc.fichier) }));
   }
   for (const annexe of doc.annexes || []) {
@@ -285,7 +352,8 @@ async function ouvrirDocument({ niveau, chapitre: ch, partie, doc }) {
     if (!rep.ok) throw new Error(rep.status);
     if (numero !== ouverture) return;
     corps.replaceChildren();
-    if (type === "notebook") await afficherNotebook(await rep.json(), corps);
+    if (type === "quiz") afficherQuiz(await rep.json(), doc.chapitre, corps);
+    else if (type === "notebook") await afficherNotebook(await rep.json(), corps);
     else await afficherMarkdown(await rep.text(), corps);
     placerEnHaut(); // le navigateur a pu décaler la page pendant le chargement
   } catch (e) {

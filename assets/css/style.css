@@ -294,6 +294,16 @@ input[type="checkbox"] { accent-color: var(--violet); width: 1.05em; height: 1.0
 .sidebar a.active { background: var(--violet); color: #fff; }
 .sidebar .ext { color: var(--pale); font-size: .75rem; font-style: italic; white-space: nowrap; }
 .sidebar a.active .ext { color: #d9d0ff; }
+/* Questions d'entraînement, champs et correction immédiate */
+.question-quiz { min-width: 0; margin: 16px 0; padding: 14px; border: 1px solid var(--lisere-doux); background: rgba(6, 8, 24, .58); }
+.question-quiz legend { padding: 0 6px; color: #fff; font-weight: 700; }
+.choix-quiz { display: grid; gap: 7px; margin: 8px 0 12px; }
+.choix-quiz label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+.choix-quiz input { flex: none; margin-top: .35em; accent-color: var(--violet); }
+.question-quiz > input[type="text"] { width: min(100%, 520px); margin: 8px 0 12px; }
+.retour-quiz { min-height: 1.5em; margin: 8px 0 0; }
+.retour-quiz.juste { color: var(--vert); }
+.retour-quiz.faux { color: #ffb0b0; }
 /* Un chapitre = un dossier qu'on déplie, comme dans un gestionnaire de fichiers */
 .chapitre summary { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; cursor: pointer; list-style: none; }
 .chapitre summary::-webkit-details-marker { display: none; }

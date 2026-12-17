@@ -1,0 +1,82 @@
+{
+  "python": [
+    {"type":"qcm","question":"Quel est le résultat de 17 // 5 ?","choix":["2","3","3.4","4"],"reponse":1,"explication":"La division entière conserve le quotient entier : 17 = 3 × 5 + 2."},
+    {"type":"vf","question":"En Python, une liste peut être modifiée après sa création.","reponse":0,"explication":"Une liste est mutable ; un tuple ne l'est pas."},
+    {"type":"texte","question":"Que renvoie cette fonction pour f(4) ? def f(n):\n    if n == 0: return 1\n    return n * f(n - 1)","reponses":["24"],"explication":"Les appels calculent 4 × 3 × 2 × 1 : la fonction calcule la factorielle."}
+  ],
+  "representation": [
+    {"type":"qcm","question":"Quelle est la valeur décimale de 1011₂ ?","choix":["9","11","13","1011"],"reponse":1,"explication":"1 × 8 + 0 × 4 + 1 × 2 + 1 × 1 = 11."},
+    {"type":"vf","question":"Un octet contient 8 bits.","reponse":0,"explication":"Un octet est défini comme un groupe de 8 bits."},
+    {"type":"texte","question":"Combien de valeurs distinctes peut-on coder avec 4 bits ?","reponses":["16","seize"],"explication":"Chaque bit a deux valeurs : 2⁴ = 16 combinaisons."}
+  ],
+  "algorithmique": [
+    {"type":"qcm","question":"Quelle condition est indispensable à la recherche dichotomique ?","choix":["La séquence doit être triée","La séquence doit contenir des nombres pairs","La séquence doit avoir une longueur impaire","La séquence doit être une liste chaînée"],"reponse":0,"explication":"Chaque comparaison élimine une moitié grâce à l'ordre des éléments."},
+    {"type":"vf","question":"Deux boucles imbriquées parcourant chacune n éléments ont souvent un coût quadratique.","reponse":0,"explication":"Le corps peut s'exécuter n × n fois, soit un ordre O(n²)."},
+    {"type":"texte","question":"Une recherche séquentielle examine au plus n éléments. Donne son ordre de complexité en notation O.","reponses":["O(n)","n"],"explication":"Le nombre d'opérations est proportionnel à n : complexité linéaire."}
+  ],
+  "recursivite": [
+    {"type":"qcm","question":"Qu'est-ce qui garantit l'arrêt d'une fonction récursive ?","choix":["Un cas de base atteint après réduction du problème","Une variable globale","Une boucle for","Un appel à print"],"reponse":0,"explication":"Le cas de base arrête les appels, et la mesure doit progresser vers lui."},
+    {"type":"vf","question":"Le tri fusion est un exemple de diviser pour régner.","reponse":0,"explication":"Il trie les moitiés récursivement puis fusionne les résultats."},
+    {"type":"texte","question":"Une séquence de 64 éléments est divisée par deux à chaque étape. Combien de divisions successives pour atteindre une taille de 1 ?","reponses":["6","six"],"explication":"64 → 32 → 16 → 8 → 4 → 2 → 1 : six divisions, soit log₂(64)."}
+  ],
+  "diviser-pour-regner": [
+    {"type":"qcm","question":"Quelle opération termine généralement le tri fusion après le tri récursif des moitiés ?","choix":["Le hachage","La fusion ordonnée des deux moitiés","La recherche d'un pivot","L'inversion de la liste"],"reponse":1,"explication":"Les deux moitiés triées sont combinées par une fusion en temps linéaire."},
+    {"type":"vf","question":"La recherche dichotomique peut éliminer environ la moitié des candidats à chaque étape.","reponse":0,"explication":"C'est le principe qui donne une profondeur logarithmique."},
+    {"type":"texte","question":"Un algorithme divise la taille par deux. Quel est l'ordre de grandeur du nombre de niveaux nécessaires pour réduire n à 1 ?","reponses":["O(log n)","log n","logarithmique","o log n"],"explication":"Le nombre de divisions par deux est proportionnel à log₂(n)."}
+  ],
+  "structures-lineaires": [
+    {"type":"qcm","question":"Quel principe suit une pile ?","choix":["FIFO : premier entré, premier sorti","LIFO : dernier entré, premier sorti","Ordre aléatoire","Tri croissant"],"reponse":1,"explication":"Une pile se dépile dans l'ordre inverse de l'empilement."},
+    {"type":"vf","question":"Dans une liste simplement chaînée, accéder directement au 20e élément coûte généralement O(1).","reponse":1,"explication":"Faux : il faut suivre les liens depuis la tête, donc le coût est O(n)."},
+    {"type":"texte","question":"Une file contient A puis B. On enfile C, puis on défîle une fois. Quel élément sort ?","reponses":["A"],"explication":"FIFO : le premier arrivé, A, sort en premier."}
+  ],
+  "arbres-binaires": [
+    {"type":"qcm","question":"Quel parcours d'un ABR visite ses clés en ordre croissant ?","choix":["Préfixe","Infixe","Suffixe","En largeur"],"reponse":1,"explication":"Le parcours infixe visite gauche, nœud, droite."},
+    {"type":"vf","question":"Un nœud d'arbre binaire possède au plus deux enfants.","reponse":0,"explication":"C'est précisément la définition d'un arbre binaire."},
+    {"type":"texte","question":"Dans un ABR, où se trouvent les valeurs strictement inférieures à la racine ?","reponses":["dans le sous arbre gauche","sous arbre gauche","a gauche","gauche"],"explication":"La propriété d'ordre place les clés inférieures dans le sous-arbre gauche."}
+  ],
+  "graphes": [
+    {"type":"qcm","question":"Quelle structure permet un parcours en largeur ?","choix":["Une pile","Une file","Un dictionnaire de tri","Un arbre binaire"],"reponse":1,"explication":"La file traite les sommets dans l'ordre de découverte, niveau par niveau."},
+    {"type":"vf","question":"Dans un graphe non pondéré, un parcours en largeur peut fournir un plus court chemin en nombre d'arêtes.","reponse":0,"explication":"La BFS visite les sommets par distance croissante en nombre d'arêtes."},
+    {"type":"texte","question":"Un graphe a 5 sommets et une arête relie chaque paire de sommets. Combien d'arêtes possède-t-il ?","reponses":["10","dix"],"explication":"Graphe simple non orienté complet : 5 × 4 / 2 = 10 arêtes."}
+  ],
+  "poo": [
+    {"type":"qcm","question":"Dans une méthode Python, que représente self ?","choix":["La classe parente","L'instance courante","Le module Python","Une variable globale"],"reponse":1,"explication":"self désigne l'objet sur lequel la méthode est appelée."},
+    {"type":"vf","question":"Une classe est un modèle à partir duquel on peut créer des instances.","reponse":0,"explication":"La classe décrit attributs et méthodes ; l'objet est une instance concrète."},
+    {"type":"texte","question":"Comment s'appelle la méthode spéciale d'initialisation habituellement définie dans une classe Python ?","reponses":["__init__","init"],"explication":"La méthode __init__ initialise l'état du nouvel objet."}
+  ],
+  "donnees": [
+    {"type":"qcm","question":"Dans une table, comment appelle-t-on une ligne décrivant un enregistrement ?","choix":["Un tuple","Un domaine","Un schéma","Une clé étrangère"],"reponse":0,"explication":"Une ligne ou enregistrement d'une relation est aussi appelée tuple."},
+    {"type":"vf","question":"Les valeurs lues depuis un CSV avec DictReader sont automatiquement converties en nombres.","reponse":1,"explication":"Faux : les champs sont lus comme chaînes et doivent être convertis explicitement."},
+    {"type":"texte","question":"Un tableau CSV possède 4 lignes de données et 3 colonnes. Combien d'enregistrements contient-il ?","reponses":["4","quatre"],"explication":"Chaque ligne de données (hors éventuel en-tête) est un enregistrement."}
+  ],
+  "bases-donnees": [
+    {"type":"qcm","question":"Quelle clause filtre les groupes après GROUP BY ?","choix":["WHERE","HAVING","ORDER BY","FROM"],"reponse":1,"explication":"HAVING s'applique aux groupes ; WHERE filtre les lignes avant regroupement."},
+    {"type":"vf","question":"Une clé étrangère référence généralement une clé d'une autre table.","reponse":0,"explication":"Elle établit une relation et participe à l'intégrité référentielle."},
+    {"type":"texte","question":"Écris la clause SQL qui sélectionne toutes les colonnes de la table Eleve.","reponses":["select * from eleve","select * from eleve;"],"explication":"SELECT * choisit toutes les colonnes et FROM désigne la table."}
+  ],
+  "architecture": [
+    {"type":"qcm","question":"Quelle mémoire est volatile et sert de mémoire de travail ?","choix":["SSD","RAM","ROM","Clé USB"],"reponse":1,"explication":"La mémoire vive (RAM) perd son contenu lorsque l'alimentation est coupée."},
+    {"type":"vf","question":"Un processus est une instance d'un programme en cours d'exécution.","reponse":0,"explication":"Un programme est passif ; un processus possède un état et utilise des ressources."},
+    {"type":"texte","question":"Que signifie l'acronyme SoC ?","reponses":["system on a chip","system on chip"],"explication":"Un System on a Chip intègre plusieurs composants sur une même puce."}
+  ],
+  "reseaux": [
+    {"type":"qcm","question":"Quelle métrique RIP utilise-t-il principalement ?","choix":["Le nombre de sauts","La température du routeur","La longueur du câble","Le débit Wi-Fi"],"reponse":0,"explication":"RIP utilise le nombre de sauts ; 16 représente une destination injoignable."},
+    {"type":"vf","question":"OSPF calcule des routes à partir d'une vue de la topologie et de coûts de liens.","reponse":0,"explication":"OSPF est un protocole à état de liens et calcule les plus courts chemins."},
+    {"type":"texte","question":"Quel protocole traduit couramment un nom de domaine en information d'adressage IP ?","reponses":["dns"],"explication":"Le DNS associe des noms de domaine à des enregistrements d'adressage."}
+  ],
+  "web": [
+    {"type":"qcm","question":"Quel est le rôle principal du DNS dans l'accès à un site Web ?","choix":["Traduire un nom de domaine en adresse IP","Mettre en forme la page","Chiffrer tous les fichiers du serveur","Remplacer le protocole HTTP"],"reponse":0,"explication":"Le DNS permet de résoudre le nom d'hôte afin de joindre le serveur."},
+    {"type":"vf","question":"CSS décrit principalement la présentation visuelle d'une page Web.","reponse":0,"explication":"HTML structure le contenu ; CSS règle notamment son apparence."},
+    {"type":"texte","question":"Quel code de statut HTTP signifie classiquement que la ressource a été trouvée et la réponse est OK ?","reponses":["200","200 ok","ok 200"],"explication":"Le code HTTP 200 correspond à une réponse réussie (OK)."}
+  ],
+  "securite": [
+    {"type":"qcm","question":"Quel mécanisme produit une empreinte de taille fixe sans chiffrer le message ?","choix":["Un hachage","Une compression","Une adresse IP","Une sauvegarde"],"reponse":0,"explication":"Le hachage produit une empreinte ; à lui seul, il ne chiffre pas le message et n'authentifie pas son origine."},
+    {"type":"vf","question":"Une signature numérique, à elle seule, rend le contenu confidentiel.","reponse":1,"explication":"Faux : la signature apporte notamment intégrité et authentification, pas confidentialité."},
+    {"type":"texte","question":"Dans un chiffrement symétrique, combien de clés secrètes partagées sont utilisées pour chiffrer et déchiffrer ?","reponses":["une","1","une cle"],"explication":"La même clé secrète sert aux deux opérations."}
+  ],
+  "linux": [
+    {"type":"qcm","question":"Quelle commande affiche le répertoire courant ?","choix":["pwd","cd","mkdir","rm"],"reponse":0,"explication":"pwd affiche le chemin du répertoire de travail courant."},
+    {"type":"vf","question":"La redirection > ajoute à la fin du fichier sans supprimer son ancien contenu.","reponse":1,"explication":"Faux : > écrase le fichier ; >> ajoute à la fin."},
+    {"type":"texte","question":"Quel nombre octal représente les droits rwx r-x --- ?","reponses":["750"],"explication":"rwx = 7, r-x = 5, --- = 0, donc 750."}
+  ]
+}

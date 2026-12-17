@@ -51,7 +51,7 @@ nsi-saint-sernin/
 ├── TODO.md              Feuille de route et décisions
 ├── CLAUDE.md            Consignes courtes pour Claude
 ├── index.html           Accueil
-├── cours.html           Chapitres + lecture des cours (notebooks .ipynb, Markdown, PDF, liens)
+├── cours.html           Catalogue de révision, fiches Markdown et entraînements auto-corrigés
 ├── python.html          Python solo (local, sans compte)
 ├── visio.html           Salle de classe : visio + Python partagé + écran + tchat + main levée
 ├── connexion.html       Connexion / création de compte / code de validation / mon compte
@@ -81,7 +81,7 @@ nsi-saint-sernin/
 │       ├── fenetre.js      Fenêtre flottante réutilisable
 │       ├── cours.js / python.js  Pages Cours et Python solo
 │       ├── notebook.js     Affichage des .ipynb et du Markdown (nettoyé), coloration Python, « Essayer »
-├── cours/               index.json + terminale/<chapitre>/ (notebooks, .md, PDF, fichiers annexes)
+├── cours/               index.json + fiches Markdown et banques de questions JSON pour l'auto-entraînement
 ├── docs/
 │   ├── FIREBASE.md      Mise en place Firebase (admins)
 │   └── SERVEUR.md       Héberger le serveur de visio (Sofian)
@@ -153,8 +153,8 @@ GitHub → **Settings → Pages → Branch : main / (root)**. Après un changeme
 
 ## Ajouter un cours
 
-Un **chapitre** (POO, Récursivité…) contient des **parties** (Cours, Exercices, Bac…), qui contiennent
-des **documents**. Tout est décrit dans `cours/index.json`.
+Un **chapitre** contient des **parties** (par exemple « Fiche de révision » et « S'entraîner »), qui
+contiennent des **documents**. Tout est décrit dans `cours/index.json`.
 
 1. Déposer les fichiers dans `cours/terminale/<chapitre>/`, avec des noms simples
    (minuscules, tirets, sans accents ni espaces) : `cours/terminale/poo/exercices-poo.ipynb`.
@@ -163,8 +163,9 @@ des **documents**. Tout est décrit dans `cours/index.json`.
    { "id": "exercices", "titre": "Exercices POO", "type": "notebook", "fichier": "terminale/poo/exercices-poo.ipynb" }
    ```
    - `id` : court et unique dans le chapitre, il donne l'adresse `cours.html#poo/exercices`.
-   - `type` : `notebook` (.ipynb), `markdown` (.md), `pdf`, `fichier` (à télécharger) ou `lien`
+   - `type` : `notebook` (.ipynb), `markdown` (.md), `quiz` (questions auto-corrigées en JSON), `pdf`, `fichier` (à télécharger) ou `lien`
      (site externe : mettre `"url"` à la place de `"fichier"`, pas d'`id`).
+   - Pour un `quiz`, définir aussi `"chapitre"` et utiliser un document JSON structuré par identifiant de chapitre. Les questions peuvent être de type `qcm`, `vf` ou `texte` ; un quiz côté navigateur sert à l'auto-entraînement et n'est pas une évaluation sécurisée.
    - `annexes` (facultatif) : fichiers dont le notebook a besoin, par exemple un CSV.
      Ils sont proposés au téléchargement et chargés automatiquement dans Basthon.
 3. Nouveau chapitre : copier un bloc existant (`id`, `titre`, `theme`, `parties`).

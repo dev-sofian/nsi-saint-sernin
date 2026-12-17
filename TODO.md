@@ -137,11 +137,13 @@ EndeavourOS + **Sway / SwayFX** (gestionnaire de fenêtres en **mosaïque**, Way
 ## Phase 6 — Cours et finitions
 
 - [x] **Décision (admins)** : seulement les cours de Terminale (exemples de Première retirés).
-- [x] Chapitres avec sous-parties : POO, Récursivité (+ diviser pour régner), Linux, Listes chaînées, Pile et file (vide), Arbres binaires (vide), Révisions des bases de Python.
+- [x] Catalogue de révision Terminale : Python, représentation de l'information, algorithmique, récursivité, diviser pour régner, structures linéaires, arbres binaires, graphes, POO, données, bases de données/SQL, architecture/SoC/systèmes, réseaux/routage, Web, sécurité/chiffrement et Linux.
 - [x] Lecture des notebooks .ipynb sur le site + « Ouvrir dans Basthon » + téléchargement ; PDF et liens externes.
-- [x] Fiches d'entraînement écrites pour le site (marquées « pas du prof ») : récursivité (12 exercices), listes chaînées (11, avec `Maillon`/`Liste` du cours), Linux (mémo + 8). Corrigés vérifiés en exécutant les tests.
+- [x] Fiches de révision condensées et vocabulaire associé pour chaque chapitre ; fiche dédiée aux arbres binaires, SoC, processus/ressources, RIP/OSPF, chiffrement et bases relationnelles/SQL.
+- [x] Une partie « S'entraîner » par chapitre : QCM, vrai/faux et réponse textuelle avec correction immédiate dans le navigateur (auto-évaluation, pas une évaluation sécurisée).
+- [x] Anciens supports retirés du catalogue de la page Cours ; fichiers conservés dans le dépôt en attendant la clarification des droits de publication.
 - [x] Sujets et corrigés du bac en PDF (2022 Polynésie, 2023 Métropole), mémento Linux, épreuve pratique 2026 sujet 13. Les fichiers .zip de l'épreuve pratique restent sur Pronote / le site du prof.
-- [ ] Remplir Pile et file, Arbres binaires.
+- [x] Compléter le contenu de révision Pile et file, Arbres binaires.
 - [ ] ⚠ **décision** : les notebooks du prof sont publics (dépôt et site). Confirmer son accord, surtout pour le corrigé de la séance 12.
 - [x] **Décision (admins)** : les noms des admins n'apparaissent pas sur le site (accessible à tous).
 - [x] Bouton « Essayer ce code » sur chaque bloc Python d'un cours (ouvre l'éditeur, le code de l'élève reste récupérable).
